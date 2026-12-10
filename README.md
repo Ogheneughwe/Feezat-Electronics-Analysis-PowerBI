@@ -96,6 +96,8 @@ Recalculated from the files in `data/`, taking sales as quantity times unit pric
 
 | File | Purpose |
 |---|---|
+| `reports/Feezat_Electronics_Analysis_Presentation.pptx` | Presentation (PowerPoint) |
+| `reports/Feezat_Electronics_Analysis_Report.docx` | Written report (Word) |
 | `Feezat_Electronics_Report.pbix` | The Power BI Desktop report |
 | `DAX_Measures.md` | All 21 DAX measures, with plain-English notes |
 | `Feezat_Electronics_Report.pdf` | PDF export of the three report pages |
