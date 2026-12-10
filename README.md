@@ -27,7 +27,7 @@ Four tables, as shown in the report's model view:
 | Country | `data/Stores.pdf` | 67 stores, each with a country and state (66 physical stores, plus store 0 for online). Read from the PDF with Power Query |
 | Dates | Built in the model | Calendar table for the year and month slicers |
 
-DAX measures in the report: Total Sales, Total Cost, Profit, Qty Sold, Total Orders and vs Last Year Order.
+DAX measures: Total Sales, Total Cost, Profit, Qty Sold and Total Orders, plus month-on-month and year-on-year change and colour measures for each. See [DAX_Measures.md](DAX_Measures.md).
 
 ## Report pages
 
@@ -97,6 +97,7 @@ Recalculated from the files in `data/`, taking sales as quantity times unit pric
 | File | Purpose |
 |---|---|
 | `Feezat_Electronics_Report.pbix` | The Power BI Desktop report |
+| `DAX_Measures.md` | All 21 DAX measures, with plain-English notes |
 | `Feezat_Electronics_Report.pdf` | PDF export of the three report pages |
 | `data/Sales.csv`, `data/Products.csv` | Source data |
 | `data/Stores.pdf` | Store list, read with Power Query |
