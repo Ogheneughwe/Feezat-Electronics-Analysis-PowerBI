@@ -31,15 +31,29 @@ DAX measures in the report: Total Sales, Total Cost, Profit, Qty Sold, Total Ord
 
 ## Report pages
 
-| Page | What it shows |
-|---|---|
-| Overview | Cards for sales, profit, quantity and orders, sales and profit by year and by category, a summary table, and year and month slicers |
-| Country | The same cards with sales and profit by country and a top-five subcategory chart |
-| Product Overview | A product table with sales, cost, profit, quantity, orders and the change on last year's orders, with brand, year and month slicers |
+Navigation buttons switch between three pages. The exported views below are filtered to May (and, on the product page, to 2017), as left in the slicers when the PDF was saved.
+
+**Overview.** Cards for sales, profit, quantity and orders with change on last year and last month, sales and profit by year and by category, and a category table.
+
+<div align="center">
+<img src="assets/01_overview.png" alt="Overview page" width="860">
+</div>
+
+**Country.** The same cards with sales and profit by country and a top-five subcategory chart.
+
+<div align="center">
+<img src="assets/02_country.png" alt="Country page" width="860">
+</div>
+
+**Products.** A product table with sales, profit, quantity and orders, each with its change on last year, and a brand filter.
+
+<div align="center">
+<img src="assets/03_products.png" alt="Products page" width="860">
+</div>
 
 ## What the data shows
 
-Recalculated from the files in `data/`, taking sales as quantity times unit price in USD and profit as sales minus quantity times unit cost. I could not check these against the report's own cards, because the screenshots were not supplied.
+Recalculated from the files in `data/`, taking sales as quantity times unit price in USD and profit as sales minus quantity times unit cost. This reproduces the report exactly: for May across all years the category table (for example Computers at $1,603,119 sales, $941,323 profit, 3,581 units and 895 orders) and, for May 2017, the cards ($616K sales, $366K profit, 256 orders, 1,959 units and +3.4% on May 2016) all match.
 
 | Measure | Value |
 |---|---|
@@ -68,8 +82,10 @@ Recalculated from the files in `data/`, taking sales as quantity times unit pric
 
 ## Limits
 
-- **No dashboard screenshots are included yet,** and the figures above are my recalculation, not read from the report.
+- **"Vs last month" is misleading for May.** The cards show gains of 680% to 1,100%, but April is almost empty in the data. April has 54 to 211 order lines a year against 600 to 2,900 in January, February and later months (April 2017 sales were $58,580, against $616,259 in May). March is also low. Either data is missing for these months or they were not recorded, so month-on-month growth around April should not be read as real.
+- **2020 weakens from September.** Order lines fall from about 2,500 a month in early 2020 to a few hundred from September, which is why 2020 is 49% below 2019. The data does not say why.
 - **2021 is a partial year** (to 20 February), so it should not be compared with full years.
+- **"Vs last year" on the product page** compares one month with the same month a year earlier for each product. With 2 to 5 orders a product, changes of 350% to 1,400% mean a few more units.
 - **Currency.** Orders carry a currency code (USD, EUR, GBP, CAD, AUD), but product prices are only in USD. Sales here are quantity times the USD price, so they do not reflect the currency the customer paid in.
 - **Profit is price minus unit cost only.** A margin of 58.6% leaves out freight, discounts, returns and overheads.
 - **No customer file.** Sales has a customer key but there is no customer table, so customer analysis is not possible.
@@ -81,6 +97,7 @@ Recalculated from the files in `data/`, taking sales as quantity times unit pric
 | File | Purpose |
 |---|---|
 | `Feezat_Electronics_Report.pbix` | The Power BI Desktop report |
+| `Feezat_Electronics_Report.pdf` | PDF export of the three report pages |
 | `data/Sales.csv`, `data/Products.csv` | Source data |
 | `data/Stores.pdf` | Store list, read with Power Query |
 
